@@ -10,10 +10,10 @@ export const en = {
       title: "Create a token on Cloudflare",
       button: "Create token ↗",
       descriptionBeforePermission:
-        "The form opens with DNS, Zone and Account Settings filled in. Add one more permission, ",
-      permission: "Account → Cloudflare Tunnel → Edit",
+        "The form opens with every permission TunnelPup needs already filled in, including ",
+      permission: "Account → Cloudflare Tunnel → Read and Edit",
       descriptionAfterPermission:
-        ", then choose Continue to summary → Create Token.",
+        ". Check the rows are all there, then choose Continue to summary → Create Token.",
     },
     pasteToken: {
       title: "Paste it here",
@@ -24,8 +24,8 @@ export const en = {
     permissions: {
       title: "Why these permissions?",
       tunnel: {
-        name: "Account · Cloudflare Tunnel · Edit",
-        description: " — create and run this computer's tunnel",
+        name: "Account · Cloudflare Tunnel · Read + Edit",
+        description: " — list this computer's tunnel and create it",
       },
       account: {
         name: "Account · Account Settings · Read",
