@@ -88,7 +88,7 @@ export function GuideContent({ section = "how" }: { section?: GuideSection }) {
 
           <dt>A token or permission error</dt>
           <dd>
-            TunnelPup needs Cloudflare Tunnel: Edit, Account Settings: Read, DNS: Edit and Zone: Edit, for all zones. Edit the token in
+            TunnelPup needs Cloudflare Tunnel: Read and Edit, Account Settings: Read, DNS: Edit and Zone: Edit, for all zones. Edit the token in
             Cloudflare's dashboard (you don't need a new one); if TunnelPup already turned it down, paste it again.
           </dd>
         </dl>

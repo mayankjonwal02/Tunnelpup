@@ -134,7 +134,7 @@ Get the installer for your system from the **[latest release](https://github.com
 
 <p align="center"><img src="docs/screenshots/setup.png" width="49%" alt="The setup screen: create a token on Cloudflare, then paste it" />&nbsp;<img src="docs/screenshots/get-started.png" width="49%" alt="The Get started checklist: connect to Cloudflare, start the tunnel, add a domain, add your first route" /></p>
 
-1. **Connect Cloudflare.** Click **Create token ↗**: Cloudflare's token form opens with DNS, Zone and Account Settings already filled in. Add one more permission, **Account → Cloudflare Tunnel → Edit**, create the token, and paste it into TunnelPup. TunnelPup then creates this computer's tunnel by itself.
+1. **Connect Cloudflare.** Click **Create token ↗**: Cloudflare's token form opens with every permission TunnelPup needs already filled in, **Account → Cloudflare Tunnel → Read and Edit** included. Check the rows are all there, create the token, and paste it into TunnelPup. TunnelPup then creates this computer's tunnel by itself.
 2. **Add a domain.** Choose **Get a free domain** or **I have a domain** and follow the steps until the domain shows as **Active**.
 3. **Start your app** on your computer, for example on port 3000.
 4. **Add a route:** type a name (`app`), pick the domain, enter the port, click **Add**.
@@ -162,7 +162,7 @@ Free domains have to be renewed on DigitalPlat (for free) before they expire.
 | 502 Bad gateway | Nothing is answering on that port. Start the app; the *App not running* tag clears by itself. |
 | Cloudflare error 1033 or HTTP 530 | The tunnel isn't connected. Check the status at the top, press **Start**, and look in **Logs** for the reason. |
 | A domain stays "Waiting for HTTPS certificate" | Cloudflare issues it after the nameservers are set, usually within 15 minutes to a few hours. |
-| A token or permission error | TunnelPup needs Cloudflare Tunnel: Edit, Account Settings: Read, DNS: Edit and Zone: Edit, for all zones. Edit the token in Cloudflare and paste it again. |
+| A token or permission error | TunnelPup needs Cloudflare Tunnel: Read and Edit, Account Settings: Read, DNS: Edit and Zone: Edit, for all zones. Edit the token in Cloudflare and paste it again. |
 | "… already points to …" when adding a route | That name already has a DNS record TunnelPup didn't create, such as your website. TunnelPup won't take it over: pick another name, or delete the record in Cloudflare if you no longer need it. |
 
 The in-app **Guide** has the same answers, plus more detail.

@@ -133,13 +133,16 @@ pub async fn save_token(app: AppHandle, token: String) -> AppResult<Vec<Account>
             "The token works but can't see any account. Add the 'Account → Account Settings: Read' permission.".into(),
         )
     })?;
-    // The pre-filled token link can't include the Tunnel permission, so check it now rather
-    // than failing later when TunnelPup creates the tunnel.
+    // The pre-filled link asks for the Tunnel permission as well, but tokens made before that
+    // change don't have it, so check it now rather than failing later when TunnelPup creates
+    // the tunnel.
     if let Err(e) = client.find_tunnel(&first.id, &machine_tunnel_name()).await
         && is_permission_error(&e)
     {
         return Err(AppError::Invalid(
-            "The token can't manage Cloudflare Tunnels. Edit it in Cloudflare and add Account → Cloudflare Tunnel → Edit.".into(),
+            "The token can't manage Cloudflare Tunnels. Open it in Cloudflare (My Profile → API Tokens) and add \
+             Account → Cloudflare Tunnel → Read and Edit; you don't need a new token."
+                .into(),
         ));
     }
 
@@ -251,7 +254,20 @@ pub async fn ensure_tunnel(app: AppHandle, state: State<'_, ConfigState>) -> App
             let name = machine_tunnel_name();
             let t = match client.find_tunnel(&account, &name).await? {
                 Some(t) => t,
-                None => client.create_tunnel(&account, &name).await?,
+                // Listing tunnels needs Cloudflare Tunnel: Read, creating one needs Edit, so a
+                // token with only Read gets this far and stops here.
+                None => client.create_tunnel(&account, &name).await.map_err(|e| {
+                    if is_permission_error(&e) {
+                        AppError::Invalid(
+                            "The token can see Cloudflare Tunnels but not create one. Open it in Cloudflare (My \
+                             Profile → API Tokens) and add Account → Cloudflare Tunnel → Edit; you don't need a \
+                             new token."
+                                .into(),
+                        )
+                    } else {
+                        e
+                    }
+                })?,
             };
             let info = TunnelInfo { id: t.id, name: t.name };
             update(&app, |c| c.tunnel = Some(info.clone()))?;

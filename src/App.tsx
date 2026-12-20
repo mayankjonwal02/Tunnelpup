@@ -27,12 +27,17 @@ import "./App.css";
 import { strings } from "./locales";
 
 // Cloudflare's "Create token" form, pre-filled. It silently drops permission keys it doesn't
-// know, and the key for Cloudflare Tunnel isn't documented, so users add that one row by hand
-// (save_token then checks it's there).
+// know, so every key here has to be right or the row disappears from the form. Account-level
+// Cloudflare Tunnel is "argotunnel"; its Read half is listed first because Edit implies it but
+// the form shows both rows separately, and a token built from only one of them fails later
+// (save_token checks Edit is there). Setting up a tunnel needs Read to list it and Edit to
+// create it, so both are asked for.
 const TOKEN_PERMISSIONS = [
   { key: "dns", type: "edit" },
   { key: "zone", type: "edit" },
   { key: "account_settings", type: "read" },
+  { key: "argotunnel", type: "read" },
+  { key: "argotunnel", type: "edit" },
 ];
 const TOKEN_URL =
   "https://dash.cloudflare.com/profile/api-tokens" +
